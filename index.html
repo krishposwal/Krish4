@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>My Flappy Time | Personalized Arcade Fun</title>
+    <meta name="description" content="A unique Flappy Bird style game where players can enjoy gameplay with their own photos and music.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --app-height: 100dvh;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100dvh;
+            width: 100vw;
+            position: fixed;
+            touch-action: none;
+            overscroll-behavior: none;
+        }
+        #root {
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        canvas {
+            touch-action: none;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-float-gentle { animation: float-gentle 5s ease-in-out infinite; }
+        
+        @keyframes shine-sweep {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .shine-green-text {
+            background: linear-gradient(to right, #4ade80 0%, #ffffff 50%, #4ade80 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine-sweep 5s linear infinite;
+        }
+
+        /* Hide scrollbars but keep functionality if needed elsewhere */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <script>
+        // Global ad control flag
+        window.gameRunning = false;
+
+        /**
+         * Safely triggers the Monetag ad script
+         * Only runs if gameRunning is false
+         */
+        window.showAd = function() {
+            if (window.gameRunning) {
+                console.log("Ad blocked: Game is currently running.");
+                return;
+            }
+            
+            console.log("Triggering Monetag Ad...");
+            const s = document.createElement('script');
+            s.dataset.zone = '10509538';
+            s.src = 'https://nap5k.com/tag.min.js';
+            document.body.appendChild(s);
+        };
+    </script>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.460.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
